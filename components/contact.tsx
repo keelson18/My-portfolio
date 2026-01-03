@@ -1,0 +1,45 @@
+import { Mail, Linkedin, Github, Twitter } from "lucide-react"
+
+export function Contact() {
+  return (
+    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto text-center space-y-8">
+        <div className="space-y-4">
+          <h2 className="text-4xl font-bold">Let's Work Together</h2>
+          <p className="text-xl text-foreground/70">
+            Have a project in mind? I'd love to hear from you. Let's create something amazing together.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border rounded-lg p-8 space-y-6">
+          <a
+            href="mailto:keelsonmaxwell18@gmail.com"
+            className="group inline-flex items-center gap-3 px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold transition-all duration-300"
+          >
+            <Mail className="h-5 w-5" />
+            Get In Touch
+          </a>
+
+          <div className="pt-4">
+            <p className="text-foreground/60 mb-6">Or connect with me on social platforms</p>
+            <div className="flex gap-4 justify-center">
+              {[
+                { icon: Github, label: "GitHub" },
+                { icon: Linkedin, label: "LinkedIn" },
+                { icon: Twitter, label: "Twitter" },
+                { icon: Mail, label: "Email" },
+              ].map((social) => (
+                <button
+                  key={social.label}
+                  className="p-3 bg-muted hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-300"
+                >
+                  <social.icon className="h-5 w-5" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
