@@ -20,7 +20,7 @@ export function Header() {
           href="#"
           className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"
         >
-          Dev.
+          Max.
         </a>
 
         {/* Desktop menu */}
