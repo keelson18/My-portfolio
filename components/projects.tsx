@@ -8,7 +8,7 @@ export function Projects() {
       description:
         "Full-stack e-commerce solution with product catalog, shopping cart, and checkout flow. Built with React, Node.js, and PostgreSQL.",
       tags: ["React", "Node.js", "PostgreSQL", "Stripe"],
-      image: "/photo_2026-01-28_13-07-31.jpg",
+      image: "/photo_2026-01-28_13-07-31.png",
       link: "#",
     },
     {
@@ -16,7 +16,7 @@ export function Projects() {
       description:
         "Collaborative task management application with real-time updates, team features, and intuitive drag-and-drop interface.",
       tags: ["Next.js", "WebSocket", "React DnD", "Tailwind"],
-      image: "/photo_2026-01-28_13-08-00.jpg",
+      image: "/photo_2026-01-28_13-08-00.png",
       link: "#",
     },
     {
@@ -24,7 +24,7 @@ export function Projects() {
       description:
         "Data visualization dashboard with interactive charts, filtering capabilities, and real-time metrics tracking.",
       tags: ["React", "Chart.js", "TypeScript", "API"],
-      image: "/photo_2026-01-28_13-07-48.jpg",
+      image: "/photo_2026-01-28_13-07-48.png",
       link: "#",
     },
   ]
