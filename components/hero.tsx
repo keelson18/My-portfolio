@@ -43,8 +43,22 @@ export function Hero() {
 
           <div className="flex justify-center md:justify-end">
             <div className="relative w-80 h-80 rounded-2xl overflow-hidden border-2 border-primary/20 shadow-2xl">
-              {/* Replace the src path below with your actual profile picture */}
-              <img src="/profile-picture.jpg" alt="Your profile picture" className="w-full h-full object-cover" />
+              {/* 
+                HOW TO ADD YOUR PROFILE PICTURE:
+                1. Go to the public folder in your project
+                2. Upload your photo (JPG, PNG, or WebP)
+                3. Replace "/profile-picture.jpg" below with your actual filename
+                Example: src="/my-photo.jpg" or src="/headshot.png"
+              */}
+              <img
+                src="/profile-picture.jpg"
+                alt="Your profile picture"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  console.log("[v0] Profile image failed to load - ensure image exists in /public folder")
+                  e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Crect width='320' height='320' fill='%23e5e7eb'/%3E%3Ctext x='50%25' y='50%25' textAnchor='middle' dy='.3em' fill='%23666' fontFamily='sans-serif'%3EAdd your photo%3C/text%3E%3C/svg%3E"
+                }}
+              />
               {/* Gradient overlay effect */}
               <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
             </div>

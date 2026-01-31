@@ -24,7 +24,7 @@ export function Projects() {
       description:
         "Data visualization dashboard with interactive charts, filtering capabilities, and real-time metrics tracking.",
       tags: ["React", "Chart.js", "TypeScript", "API"],
-      image: "/photo_20.jpg",
+      image: "/analytics-dashboard.png",
       link: "#",
     },
   ]

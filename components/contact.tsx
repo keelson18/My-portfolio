@@ -4,22 +4,22 @@ const socials = [
   {
     icon: Github,
     label: "GitHub",
-    href: "https://github.com/keelson18",
+    href: "https://github.com", // Replace with your GitHub profile
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
-    href: "https://linkedin.com/in/maxwell-keelson",
+    href: "https://linkedin.com", // Replace with your LinkedIn profile
   },
   {
     icon: Twitter,
     label: "Twitter",
-    href: "https://twitter.com/KeelsonMaxwell_",
+    href: "https://twitter.com", // Replace with your Twitter profile
   },
   {
     icon: Mail,
     label: "Email",
-    href: "mailto:keelsonmaxwell18@gmail.com",
+    href: "mailto:your-email@example.com", // Replace with your email
   },
 ]
 
@@ -36,12 +36,15 @@ export function Contact() {
 
         <div className="bg-card border border-border rounded-lg p-8 space-y-6">
           <a
-            href="mailto:keelsonmaxwell18@gmail.com"
+            href="mailto:your-email@example.com"
             className="inline-flex items-center gap-3 px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold transition-all duration-300"
           >
             <Mail className="h-5 w-5" />
             Get In Touch
           </a>
+          <p className="text-sm text-foreground/50">
+            💡 Tip: Replace the email above with your actual email address
+          </p>
 
           <div className="pt-4">
             <p className="text-foreground/60 mb-6">

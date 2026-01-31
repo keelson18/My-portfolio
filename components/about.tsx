@@ -7,7 +7,7 @@ export function About() {
         <div className="grid md:grid-cols-2 gap-12">
           <div className="space-y-6">
             <p className="text-lg text-foreground/80 leading-relaxed">
-              Hi! My name is keelson Maxwell.I'm a passionate web developer with a keen eye for creating intuitive, beautiful interfaces. I love
+              Hi! I'm a passionate web developer with a keen eye for creating intuitive, beautiful interfaces. I love
               turning complex problems into simple, elegant solutions that users love.
             </p>
             <p className="text-lg text-foreground/80 leading-relaxed">
