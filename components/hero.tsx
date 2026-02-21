@@ -44,7 +44,7 @@ export function Hero() {
           <div className="flex justify-center md:justify-end">
             <div className="relative w-80 h-80 rounded-2xl overflow-hidden border-2 border-primary/20 shadow-2xl">
               {/* Replace the src path below with your actual profile picture */}
-              <img src="/profile-picture.jpg" alt="Your profile picture" className="w-full h-full object-cover" />
+              <img src="/keelson.jpg" alt="Your profile picture" className="w-full h-full object-cover" />
               {/* Gradient overlay effect */}
               <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
             </div>
