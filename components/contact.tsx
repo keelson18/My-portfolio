@@ -1,9 +1,8 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowUpRight, Github, Mail } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 
 const socials = [
   { icon: Github, label: "GitHub", href: "https://github.com/keelson18" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/maxwell-keelson" },
   { icon: Mail, label: "Email", href: "mailto:keelsonmaxwell18@gmail.com" },
 ]
 
