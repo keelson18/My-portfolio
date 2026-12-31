@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function  Stats() {
    const stats = [
     { number: '80+', label: 'Project completed', color: '#EF4444' },
-    { number: '12+', label: 'Years experiences', color: '#3B82F6' },
+    { number: '4+', label: 'Years experiences', color: '#3B82F6' },
     { number: '99+', label: 'Happy clients', color: '#37e30cff' }
   ];
 
@@ -18,7 +18,7 @@ export default function  Stats() {
   useEffect(() => {
     const stats = [
       { value: 80, suffix: '+' },
-      { value: 12, suffix: '+' },
+      { value: 4, suffix: '+' },
       { value: 99, suffix: '+' }
     ];
 
