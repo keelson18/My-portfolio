@@ -63,7 +63,7 @@ export default function Reviews() {
     if (cardRef.current) {
       gsap.fromTo(
         cardRef.current,
-        { opacity: 0, y: 12 },
+        { opacity: 0, y: 4 },
         { opacity: 1, y: 0, duration: 0.6, ease: "sine.inOut" }
       );
     }
