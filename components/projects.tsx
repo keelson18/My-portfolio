@@ -1,146 +1,78 @@
-import Image from "next/image"
-import { ExternalLink, Github } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ArrowUpRight, Github, Layers3 } from "lucide-react"
+import { Reveal } from "@/components/reveal"
 
-type Project = {
-  title: string
-  description: string
-  tags: string[]
-  image: string
-  link?: string
-  repo?: string
-}
-
-const projects: Project[] = [
+const projects = [
   {
-    title: "E-Commerce Platform",
-    description:
-      "Full-stack e-commerce solution with product catalog, shopping cart, and checkout flow. Built with React, Node.js, and PostgreSQL.",
-    tags: ["React", "Node.js", "PostgreSQL", "Stripe"],
-    image: "/photo_2026-01-28_13-07-31.png",
+    number: "01",
+    name: "Quantum Intelligence",
+    type: "AI · Market intelligence",
+    description: "An ambitious trading intelligence platform exploring market analysis, machine learning, signal validation and multi-market coverage.",
+    stack: ["TypeScript", "Machine Learning", "Market Data"],
+    href: "https://github.com/keelson18/ML",
+    accent: "from-violet-500/25 via-indigo-500/10 to-transparent",
+    icon: "QI",
   },
   {
-    title: "Task Management App",
-    description:
-      "Collaborative task management application with real-time updates, team features, and intuitive drag-and-drop interface.",
-    tags: ["Next.js", "WebSocket", "React DnD", "Tailwind"],
-    image: "/photo_2026-01-28_13-08-00.png",
+    number: "02",
+    name: "AgriInvest",
+    type: "Web application · Investment management",
+    description: "A Laravel-based investment management project focused on project administration, investor workflows and investment tracking.",
+    stack: ["Laravel", "PHP", "MySQL"],
+    href: "https://github.com/keelson18/Agriinvest",
+    accent: "from-emerald-500/25 via-teal-500/10 to-transparent",
+    icon: "AI",
   },
   {
-    title: "Analytics Dashboard",
-    description:
-      "Data visualization dashboard with interactive charts, filtering capabilities, and real-time metrics tracking.",
-    tags: ["React", "Chart.js", "TypeScript", "API"],
-    image: "/photo_2026-01-28_13-07-48.png",
+    number: "03",
+    name: "Point of Sales",
+    type: "Business software · POS",
+    description: "A point-of-sale system with product management, sales workflows, stock handling and customer ledger requirements.",
+    stack: ["Web Development", "Database", "Business Logic"],
+    href: "https://github.com/keelson18/POINT-OF-SALES",
+    accent: "from-sky-500/25 via-cyan-500/10 to-transparent",
+    icon: "POS",
+  },
+  {
+    number: "04",
+    name: "PharmaCare",
+    type: "Pharmacy management · Architecture",
+    description: "A pharmacy management system planned around multi-business support, local deployment, health records and flexible payment methods.",
+    stack: ["System Architecture", "Database Design", "Laravel / Web"],
+    href: "https://github.com/keelson18/pharmaCare",
+    accent: "from-amber-500/25 via-orange-500/10 to-transparent",
+    icon: "PC",
   },
 ]
 
-function externalLinkProps(href: string) {
-  return href.startsWith("http")
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {}
-}
-
-function ProjectActions({ title, link, repo }: Pick<Project, "title" | "link" | "repo">) {
-  return (
-    <div className="flex flex-wrap gap-3 pt-2">
-      {link ? (
-        <Button
-          asChild
-          variant="ghost"
-          size="sm"
-          className="hover:bg-primary hover:text-primary-foreground"
-        >
-          <a href={link} aria-label={`View ${title}`} {...externalLinkProps(link)}>
-            <ExternalLink className="mr-2 size-4" aria-hidden="true" />
-            View
-          </a>
-        </Button>
-      ) : (
-        <Button variant="ghost" size="sm" disabled className="text-foreground/50">
-          <ExternalLink className="mr-2 size-4" aria-hidden="true" />
-          Demo soon
-        </Button>
-      )}
-
-      {repo ? (
-        <Button
-          asChild
-          variant="ghost"
-          size="sm"
-          className="hover:bg-accent hover:text-accent-foreground"
-        >
-          <a
-            href={repo}
-            aria-label={`View source code for ${title}`}
-            {...externalLinkProps(repo)}
-          >
-            <Github className="mr-2 size-4" aria-hidden="true" />
-            Code
-          </a>
-        </Button>
-      ) : (
-        <Button variant="ghost" size="sm" disabled className="text-foreground/50">
-          <Github className="mr-2 size-4" aria-hidden="true" />
-          Code soon
-        </Button>
-      )}
-    </div>
-  )
-}
-
 export function Projects() {
   return (
-    <section
-      id="projects"
-      className="flex scroll-mt-20 items-center justify-center px-[var(--page-gutter)] py-20"
-    >
-      <div className="reveal mx-auto w-full max-w-6xl">
-        <h2 className="mb-4 text-4xl font-bold">Featured Projects</h2>
-        <p className="mb-12 text-foreground/60">
-          Selecting recent work that showcases my skills
-        </p>
-
-        <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2">
-          {projects.map((project) => (
-            <article
-              key={project.title}
-              className="group overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/20 motion-reduce:transform-none"
-            >
-              <div className="relative h-64 overflow-hidden bg-muted">
-                <Image
-                  src={project.image}
-                  alt={`Screenshot of ${project.title}`}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-
-              <div className="space-y-4 p-6">
-                <h3 className="text-2xl font-semibold">{project.title}</h3>
-                <p className="leading-relaxed text-foreground/70">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+    <section id="projects" className="scroll-mt-24 px-[var(--page-gutter)] py-24 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mb-14 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div><p className="section-kicker">Selected work</p><h2 className="section-heading">Things I&apos;m building<span className="text-primary">.</span></h2></div>
+          <a href="https://github.com/keelson18?tab=repositories" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary">More on GitHub <ArrowUpRight size={16} /></a>
+        </Reveal>
+        <div className="grid gap-5 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <Reveal key={project.name} delay={index * 90}>
+              <article className="project-card group h-full overflow-hidden rounded-3xl border border-border/70 bg-card/55 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/5">
+                <div className={`project-art relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${project.accent}`}>
+                  <div aria-hidden="true" className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(127,127,127,.2)_1px,transparent_1px),linear-gradient(90deg,rgba(127,127,127,.2)_1px,transparent_1px)] [background-size:28px_28px]" />
+                  <span aria-hidden="true" className="project-monogram relative grid size-24 place-items-center rounded-[1.8rem] border border-white/15 bg-background/55 text-2xl font-bold tracking-tight shadow-2xl backdrop-blur-xl">{project.icon}</span>
+                  <span className="absolute left-5 top-5 font-mono text-xs text-muted-foreground">{project.number} / 04</span>
+                  <Layers3 className="absolute bottom-5 right-5 size-5 text-muted-foreground/60" />
                 </div>
-
-                <ProjectActions
-                  title={project.title}
-                  link={project.link}
-                  repo={project.repo}
-                />
-              </div>
-            </article>
+                <div className="p-6 sm:p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{project.type}</p>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-tight">{project.name}</h3>
+                  <p className="mt-3 min-h-[72px] leading-7 text-muted-foreground">{project.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">{project.stack.map((tag) => <span key={tag} className="rounded-full border border-border bg-background/70 px-3 py-1 text-xs text-muted-foreground">{tag}</span>)}</div>
+                  <a href={project.href} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-primary">
+                    <Github size={16} /> View repository <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
