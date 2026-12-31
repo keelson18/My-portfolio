@@ -4,7 +4,7 @@ export function About() {
       id="about"
       className="flex scroll-mt-20 items-center justify-center bg-card/50 px-[var(--page-gutter)] py-20"
     >
-      <div className="reveal mx-auto w-full max-w-4xl">
+      <div data-reveal className="mx-auto w-full max-w-4xl">
         <h2 className="mb-12 text-4xl font-bold">About Me</h2>
 
         <div className="grid gap-12 md:grid-cols-2">
