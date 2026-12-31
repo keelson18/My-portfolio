@@ -18,30 +18,39 @@ const geistMono = localFont({
   weight: "100 900",
 })
 
-const pageTitle = "keelson Maxwell | A Web Developer"
+const siteUrl = "https://v0-web-developer-portfolio-black.vercel.app"
+const pageTitle = "Keelson Maxwell | Software Developer"
 const pageDescription =
-  "Portfolio of keelson Maxwell, a web developer building beautiful, performant applications with React, Next.js and TypeScript."
+  "Keelson Maxwell is a Computer Science student and software developer building practical web applications and digital products."
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: pageTitle,
+    template: "%s | Keelson Maxwell",
+  },
   description: pageDescription,
+  applicationName: "Keelson Maxwell Portfolio",
+  keywords: ["Keelson Maxwell", "software developer", "web developer", "Computer Science", "Next.js", "Laravel", "TypeScript"],
+  authors: [{ name: "Keelson Maxwell" }],
+  creator: "Keelson Maxwell",
   icons: {
-    icon: [
-      { url: "/icon.png", type: "image/svg+xml" },
-      { url: "/icon.png", media: "(prefers-color-scheme: light)" },
-      { url: "/icon.png", media: "(prefers-color-scheme: dark)" },
-    ],
+    icon: "/icon.png",
     apple: "/apple-icon.png",
   },
   openGraph: {
     title: pageTitle,
     description: pageDescription,
+    url: siteUrl,
+    siteName: "Keelson Maxwell Portfolio",
     type: "website",
+    images: [{ url: "/keelson.jpg", alt: "Keelson Maxwell" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
+    images: ["/keelson.jpg"],
   },
   robots: { index: true, follow: true },
 }
@@ -52,10 +61,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}
-    >
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}>
       <body className="bg-background font-sans text-foreground antialiased">
         <a
           href="#main-content"
