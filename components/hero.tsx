@@ -12,7 +12,7 @@ export function Hero() {
 
       <div className="relative z-10 w-full max-w-5xl">
         <div className="grid items-center gap-12 md:grid-cols-2">
-          <div className="space-y-8">
+          <div className="hero-copy space-y-8">
             <h1 className="reveal text-balance text-5xl font-bold sm:text-6xl lg:text-7xl">
               Crafting Digital
               <span className="block bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
@@ -43,7 +43,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="reveal reveal-delay-2 flex justify-center md:justify-end">
+          <div className="hero-portrait flex justify-center md:justify-end">
             <div className="relative size-64 max-w-full overflow-hidden rounded-2xl border-2 border-primary/20 shadow-2xl sm:size-80">
               <Image
                 src="/keelson.jpg"
