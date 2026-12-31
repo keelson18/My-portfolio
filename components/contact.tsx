@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Github, Twitter } from "lucide-react"
+import { Github, Linkedin, Mail, Twitter } from "lucide-react"
 
 const socials = [
   {
@@ -25,40 +25,45 @@ const socials = [
 
 export function Contact() {
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto text-center space-y-8">
+    <section
+      id="contact"
+      className="flex scroll-mt-20 items-center justify-center px-[var(--page-gutter)] py-20"
+    >
+      <div className="reveal mx-auto w-full max-w-3xl space-y-8 text-center">
         <div className="space-y-4">
-          <h2 className="text-4xl font-bold">Let's Work Together</h2>
+          <h2 className="text-4xl font-bold">Let&apos;s Work Together</h2>
           <p className="text-xl text-foreground/70">
-            Have a project in mind? I'd love to hear from you. Let's create something amazing together.
+            Have a project in mind? I&apos;d love to hear from you. Let&apos;s create
+            something amazing together.
           </p>
         </div>
 
-        <div className="bg-card border border-border rounded-lg p-8 space-y-6">
+        <div className="space-y-6 rounded-lg border border-border bg-card p-8">
           <a
             href="mailto:keelsonmaxwell18@gmail.com"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold transition-all duration-300"
+            className="inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
           >
-            <Mail className="h-5 w-5" />
+            <Mail className="size-5" aria-hidden="true" />
             Get In Touch
           </a>
 
           <div className="pt-4">
-            <p className="text-foreground/60 mb-6">
+            <p className="mb-6 text-foreground/60">
               Or connect with me on social platforms
             </p>
 
-            <div className="flex gap-4 justify-center">
+            <div className="flex justify-center gap-4">
               {socials.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   aria-label={label}
-                  className="p-3 bg-muted hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-300"
+                  className="rounded-full bg-muted p-3 transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="size-5" aria-hidden="true" />
                 </a>
               ))}
             </div>

@@ -1,8 +1,10 @@
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-foreground/60">© 2026 keelson Maxwell. All rights reserved.</p>
+    <footer className="border-t border-border bg-card px-[var(--page-gutter)] py-4">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <p className="text-foreground/60">
+          © {new Date().getFullYear()} keelson Maxwell. All rights reserved.
+        </p>
       </div>
     </footer>
   )

@@ -8,14 +8,16 @@ import { Footer } from "@/components/footer"
 
 export default function Home() {
   return (
-    <main className="bg-background">
+    <>
       <Header />
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

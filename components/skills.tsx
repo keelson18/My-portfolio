@@ -18,18 +18,21 @@ export function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-card/50">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="skills"
+      className="flex scroll-mt-20 items-center justify-center bg-card/50 px-[var(--page-gutter)] py-20"
+    >
+      <div className="reveal mx-auto w-full max-w-6xl">
         <h2 className="text-4xl font-bold mb-12">Skills & Technologies</h2>
 
         <div className="grid md:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => (
+          {skillCategories.map((category) => (
             <div
-              key={index}
-              className="group bg-background border border-border rounded-lg p-6 hover:border-primary transition-all duration-300"
+              key={category.category}
+              className="group rounded-lg border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary motion-reduce:transform-none"
             >
               <h3
-                className={`text-2xl font-bold mb-6 bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}
+                className={`text-2xl font-bold mb-6 bg-linear-to-r ${category.color} bg-clip-text text-transparent`}
               >
                 {category.category}
               </h3>
@@ -40,7 +43,10 @@ export function Skills() {
                     key={skill}
                     className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 group-hover:bg-muted transition-colors"
                   >
-                    <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${category.color}`} />
+                    <div
+                      aria-hidden="true"
+                      className={`size-2 rounded-full bg-linear-to-r ${category.color}`}
+                    />
                     <span className="text-foreground/80">{skill}</span>
                   </div>
                 ))}

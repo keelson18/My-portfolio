@@ -1,33 +1,49 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const geistSans = localFont({
+  src: "./fonts/geist-latin.woff2",
+  variable: "--font-geist-sans",
+  display: "swap",
+  weight: "100 900",
+})
+
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
+  variable: "--font-geist-mono",
+  display: "swap",
+  weight: "100 900",
+})
+
+const pageTitle = "keelson Maxwell | A Web Developer"
+const pageDescription =
+  "Portfolio of keelson Maxwell, a web developer building beautiful, performant applications with React, Next.js and TypeScript."
 
 export const metadata: Metadata = {
-  title: "Web Developer Portfolio | Your Work",
-  description: "Professional web developer showcasing modern projects and skills",
-  generator: "v0.app",
+  title: pageTitle,
+  description: pageDescription,
   icons: {
     icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
+      { url: "/icon.png", type: "image/svg+xml" },
+      { url: "/icon.png", media: "(prefers-color-scheme: light)" },
+      { url: "/icon.png", media: "(prefers-color-scheme: dark)" },
     ],
     apple: "/apple-icon.png",
   },
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: pageTitle,
+    description: pageDescription,
+  },
+  robots: { index: true, follow: true },
 }
 
 export default function RootLayout({
@@ -36,8 +52,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className={`font-sans antialiased bg-background text-foreground`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}
+    >
+      <body className="bg-background font-sans text-foreground antialiased">
+        <a
+          href="#main-content"
+          className="sr-only rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100"
+        >
+          Skip to content
+        </a>
         {children}
         <Analytics />
       </body>
