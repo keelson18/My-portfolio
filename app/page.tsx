@@ -5,10 +5,12 @@ import { Projects } from "@/components/projects"
 import { Skills } from "@/components/skills"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
+import { MotionProvider } from "@/components/motion-provider"
 
 export default function Home() {
   return (
     <>
+      <MotionProvider />
       <Header />
       <main id="main-content">
         <Hero />
