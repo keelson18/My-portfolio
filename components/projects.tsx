@@ -95,17 +95,17 @@ export function Projects() {
       id="projects"
       className="flex scroll-mt-20 items-center justify-center px-[var(--page-gutter)] py-20"
     >
-      <div className="reveal mx-auto w-full max-w-6xl">
+      <div data-reveal className="mx-auto w-full max-w-6xl">
         <h2 className="mb-4 text-4xl font-bold">Featured Projects</h2>
         <p className="mb-12 text-foreground/60">
           Selecting recent work that showcases my skills
         </p>
 
-        <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2">
+        <div data-reveal-stagger className="grid gap-8 md:grid-cols-1 lg:grid-cols-2">
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/20 motion-reduce:transform-none"
+              data-reveal className="group overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/20 motion-reduce:transform-none"
             >
               <div className="relative h-64 overflow-hidden bg-muted">
                 <Image
