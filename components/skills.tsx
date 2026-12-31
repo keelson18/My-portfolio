@@ -1,57 +1,27 @@
+import { Braces, Database, GitBranch, MonitorSmartphone } from "lucide-react"
+import { Reveal } from "@/components/reveal"
+
+const groups = [
+  { icon: MonitorSmartphone, title: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"] },
+  { icon: Database, title: "Backend & data", items: ["Laravel", "PHP", "Node.js", "REST APIs", "SQL / Database design"] },
+  { icon: Braces, title: "Programming", items: ["C++", "Java", "Python", "HTML & CSS"] },
+  { icon: GitBranch, title: "Tools & workflow", items: ["Git & GitHub", "VS Code", "Laragon", "Vercel"] },
+]
+
 export function Skills() {
-  const skillCategories = [
-    {
-      category: "Frontend",
-      skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vue.js"],
-      color: "from-primary to-secondary",
-    },
-    {
-      category: "Backend",
-      skills: ["Node.js", "Express", "PostgreSQL", "MongoDB", "REST APIs"],
-      color: "from-secondary to-accent",
-    },
-    {
-      category: "Tools & DevOps",
-      skills: ["Git", "Docker", "CI/CD", "AWS", "Vercel"],
-      color: "from-accent to-primary",
-    },
-  ]
-
   return (
-    <section
-      id="skills"
-      className="flex scroll-mt-20 items-center justify-center bg-card/50 px-[var(--page-gutter)] py-20"
-    >
-      <div className="reveal mx-auto w-full max-w-6xl">
-        <h2 className="text-4xl font-bold mb-12">Skills & Technologies</h2>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {skillCategories.map((category) => (
-            <div
-              key={category.category}
-              className="group rounded-lg border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary motion-reduce:transform-none"
-            >
-              <h3
-                className={`text-2xl font-bold mb-6 bg-linear-to-r ${category.color} bg-clip-text text-transparent`}
-              >
-                {category.category}
-              </h3>
-
-              <div className="space-y-3">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill}
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 group-hover:bg-muted transition-colors"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className={`size-2 rounded-full bg-linear-to-r ${category.color}`}
-                    />
-                    <span className="text-foreground/80">{skill}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <section id="skills" className="scroll-mt-24 border-y border-border/60 bg-card/35 px-[var(--page-gutter)] py-24 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mb-14 max-w-2xl"><p className="section-kicker">My toolkit</p><h2 className="section-heading">Technologies I work with<span className="text-primary">.</span></h2><p className="mt-5 text-lg leading-8 text-muted-foreground">A growing toolkit I use to learn, experiment and build software across the stack.</p></Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {groups.map(({ icon: Icon, title, items }, index) => (
+            <Reveal key={title} delay={index * 90}>
+              <article className="h-full rounded-2xl border border-border/70 bg-background/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
+                <div className="mb-6 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon size={20} /></div>
+                <h3 className="mb-4 font-semibold">{title}</h3>
+                <ul className="space-y-3">{items.map((item) => <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground"><span className="size-1.5 rounded-full bg-primary/70" />{item}</li>)}</ul>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
