@@ -29,7 +29,7 @@ export function Contact() {
       id="contact"
       className="flex scroll-mt-20 items-center justify-center px-[var(--page-gutter)] py-20"
     >
-      <div className="reveal mx-auto w-full max-w-3xl space-y-8 text-center">
+      <div data-reveal className="mx-auto w-full max-w-3xl space-y-8 text-center">
         <div className="space-y-4">
           <h2 className="text-4xl font-bold">Let&apos;s Work Together</h2>
           <p className="text-xl text-foreground/70">
