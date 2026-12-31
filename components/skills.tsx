@@ -22,14 +22,14 @@ export function Skills() {
       id="skills"
       className="flex scroll-mt-20 items-center justify-center bg-card/50 px-[var(--page-gutter)] py-20"
     >
-      <div className="reveal mx-auto w-full max-w-6xl">
+      <div data-reveal className="mx-auto w-full max-w-6xl">
         <h2 className="text-4xl font-bold mb-12">Skills & Technologies</h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div data-reveal-stagger className="grid md:grid-cols-3 gap-8">
           {skillCategories.map((category) => (
             <div
               key={category.category}
-              className="group rounded-lg border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary motion-reduce:transform-none"
+              data-reveal className="group rounded-lg border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary motion-reduce:transform-none"
             >
               <h3
                 className={`text-2xl font-bold mb-6 bg-linear-to-r ${category.color} bg-clip-text text-transparent`}
